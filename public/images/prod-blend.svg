@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#442b16"/>
+      <stop offset="68%" stop-color="#19120d"/>
+      <stop offset="100%" stop-color="#0e0906"/>
+    </radialGradient>
+    <linearGradient id="bag" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#231912"/>
+      <stop offset="100%" stop-color="#100b08"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f2d68f"/>
+      <stop offset="100%" stop-color="#9e7224"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <ellipse cx="400" cy="495" rx="205" ry="28" fill="#070503" opacity=".8"/>
+  <path d="M250 100 L550 100 L570 475 C570 490 552 498 400 498 C248 498 230 490 230 475 Z" fill="url(#bag)" stroke="url(#gold)" stroke-width="3"/>
+  <rect x="250" y="88" width="300" height="24" rx="4" fill="#1d140f" stroke="url(#gold)" stroke-width="2"/>
+  <circle cx="400" cy="162" r="9" fill="#120d0a" stroke="url(#gold)" stroke-width="2"/>
+  <rect x="275" y="198" width="250" height="240" rx="8" fill="#17110d" stroke="url(#gold)" stroke-width="2.5"/>
+  <text x="400" y="246" text-anchor="middle" fill="#c9a24b" font-family="sans-serif" font-size="13" letter-spacing="4">EDICIÓN RESERVA</text>
+  <text x="400" y="294" text-anchor="middle" fill="#f5ead6" font-family="Georgia,serif" font-size="27" font-weight="bold">BLEND CASA</text>
+  <text x="400" y="324" text-anchor="middle" fill="#c9a24b" font-family="Georgia,serif" font-size="18">Espresso Signature</text>
+  <line x1="320" y1="346" x2="480" y2="346" stroke="#c9a24b" stroke-width="1.5" opacity=".5"/>
+  <text x="400" y="376" text-anchor="middle" fill="#b3a58f" font-family="sans-serif" font-size="13">Chocolate Negro · Avellana</text>
+  <text x="400" y="410" text-anchor="middle" fill="#e7c778" font-family="sans-serif" font-size="16" font-weight="bold">500g · CREMA INTENSA</text>
+</svg>

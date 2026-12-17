@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Coffee Shop · Café de Especialidad</title>
+  <meta name="description" content="Café de especialidad recién tostado cada mañana en Casablanca.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header" id="topHeader">
+    <a href="#home" class="logo">Coffee<span>Shop</span></a>
+    <nav id="nav">
+      <a href="#home">Inicio</a>
+      <a href="#about">Nosotros</a>
+      <a href="#menu">Menú</a>
+      <a href="#products">Productos</a>
+      <a href="#review">Reseñas</a>
+      <a href="#contact">Contacto</a>
+      <a href="#blogs">Blog</a>
+    </nav>
+    <div class="icons">
+      <button id="searchBtn" aria-label="Buscar café" title="Buscar">🔍</button>
+      <button id="cartBtn" aria-label="Abrir carrito" title="Carrito">🛒<b id="count">0</b></button>
+      <button id="menuBtn" aria-label="Abrir menú">☰</button>
+    </div>
+
+    <form class="panel search" id="searchPanel">
+      <label class="panel-label" for="searchInput">Buscar en carta y tienda</label>
+      <input id="searchInput" type="search" placeholder="Ej. Espresso, Etiopía, Vainilla…" aria-label="Buscar">
+    </form>
+
+    <aside class="panel cart" id="cartPanel">
+      <div class="panel-head">
+        <h3>Tu carrito</h3>
+        <button type="button" class="close-sm" id="closeCart" aria-label="Cerrar carrito">✕</button>
+      </div>
+      <div id="cartItems"></div>
+      <p class="total">Total: <b id="cartTotal">0.00 MAD</b></p>
+      <form id="checkout">
+        <input name="customer_name" placeholder="Nombre completo" required>
+        <input name="email" type="email" placeholder="Correo electrónico" required>
+        <input name="phone" placeholder="Teléfono (opcional)">
+        <button class="btn full">Confirmar pedido</button>
+        <p id="orderMsg" role="status"></p>
+      </form>
+    </aside>
+  </header>
+
+  <section class="home" id="home">
+    <div class="home-inner">
+      <div class="content">
+        <span class="eyebrow">Tostadores artesanales · Casablanca</span>
+        <h1>Fresh coffee in the morning</h1>
+        <p>Granos de especialidad tostados cada madrugada y preparados con precisión antes de que empiece tu día.</p>
+        <div class="hero-cta">
+          <a href="#menu" class="btn">Explorar menú</a>
+          <a href="#products" class="btn btn-outline">Comprar granos</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>100%</b><span>Arábica de altura</span></div>
+          <div><b>24h</b><span>Tueste fresco diario</span></div>
+          <div><b>+10</b><span>Orígenes y bebidas</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="about-media">
+      <img src="/images/about-coffee.jpg" alt="Extracción artesanal de café en método pour-over" loading="lazy">
+      <span class="media-tag">Desde 2021 · Lotes pequeños</span>
+    </div>
+    <div class="content">
+      <span class="sec-kicker">Nuestra filosofía</span>
+      <h2 class="title left">Sobre nosotros</h2>
+      <h3>¿Qué hace especial a nuestro café?</h3>
+      <p>Seleccionamos granos de origen único, los tostamos en pequeños lotes para preservar sus aceites esenciales y calibramos cada extracción con agua mineralizada.</p>
+      <p>Trabajamos directamente con fincas que practican cosecha manual y pagan precios justos.</p>
+      <div class="pillars">
+        <span>✓ Tueste artesanal</span>
+        <span>✓ Comercio justo</span>
+        <span>✓ Molienda al momento</span>
+      </div>
+      <a href="#menu" class="btn">Descubrir la carta</a>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="sec-head">
+      <span class="sec-kicker">Preparados al instante</span>
+      <h2 class="title">Nuestro menú</h2>
+      <p class="sec-sub">Bebidas de barra elaboradas con espresso recién molido, leches texturizadas y especias naturales.</p>
+      <div class="filters" id="menuFilters">
+        <button type="button" class="chip on" data-filter="all">Todos</button>
+        <button type="button" class="chip" data-filter="featured">Destacados</button>
+        <button type="button" class="chip" data-filter="sale">En oferta</button>
+      </div>
+    </div>
+    <div class="grid" id="menuGrid"></div>
+  </section>
+
+  <section id="products">
+    <div class="sec-head">
+      <span class="sec-kicker">Para preparar en casa</span>
+      <h2 class="title">Nuestros productos</h2>
+      <p class="sec-sub">Bolsas selladas con válvula unidireccional para conservar todo el aroma hasta tu cocina.</p>
+    </div>
+    <div class="grid" id="productGrid"></div>
+  </section>
+
+  <section id="review">
+    <div class="sec-head">
+      <span class="sec-kicker">La voz de la comunidad</span>
+      <h2 class="title">Reseñas de clientes</h2>
+    </div>
+    <div class="grid reviews-grid" id="reviewGrid"></div>
+  </section>
+
+  <section id="contact">
+    <div class="sec-head">
+      <span class="sec-kicker">Visítanos o escríbenos</span>
+      <h2 class="title">Contacto</h2>
+    </div>
+    <div class="split">
+      <div class="map-box">
+        <iframe title="Ubicación Coffee Shop Casablanca" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-7.66%2C33.57%2C-7.58%2C33.61&layer=mapnik&marker=33.5898%2C-7.6197"></iframe>
+        <div class="info-strip">
+          <span>📍 Bd d'Anfa, Casablanca</span>
+          <span>🕒 Lun–Dom 07:30 – 22:00</span>
+          <span>📞 +212 522 00 11 22</span>
+        </div>
+      </div>
+      <form id="contactForm">
+        <h3>Envíanos un mensaje</h3>
+        <p class="form-note">¿Reservas, pedidos para eventos o dudas sobre nuestros granos? Te respondemos el mismo día.</p>
+        <input name="name" placeholder="Tu nombre" required>
+        <input name="email" type="email" placeholder="Correo electrónico" required>
+        <input name="phone" placeholder="Teléfono (opcional)">
+        <button class="btn full">Enviar mensaje</button>
+        <p id="contactMsg" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <section id="blogs">
+    <div class="sec-head">
+      <span class="sec-kicker">Cultura y recetas</span>
+      <h2 class="title">Nuestro blog</h2>
+      <p class="sec-sub">Guías prácticas de extracción, selección de granos y recetas de nuestros baristas.</p>
+    </div>
+    <div class="grid blogs-grid" id="blogGrid"></div>
+  </section>
+
+  <footer>
+    <div class="foot-brand">
+      <a href="#home" class="logo">Coffee<span>Shop</span></a>
+      <p>Café de especialidad tostado cada mañana en Casablanca.</p>
+    </div>
+    <div class="links">
+      <a href="#home">Inicio</a>
+      <a href="#about">Nosotros</a>
+      <a href="#menu">Menú</a>
+      <a href="#products">Productos</a>
+      <a href="#blogs">Blog</a>
+      <a href="#contact">Contacto</a>
+      <a href="admin.html">Admin</a>
+    </div>
+    <p class="copy">© 2026 Coffee Shop · Casablanca, Marruecos.</p>
+  </footer>
+
+  <dialog id="quick"></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

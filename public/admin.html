@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Admin · Coffee Shop</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    [hidden]{display:none !important}
+    body{
+      min-height:100vh;
+      background:
+        radial-gradient(circle at top right,rgba(212,170,82,.09),transparent 42%),
+        var(--bg);
+    }
+    main{padding:1.8rem 5% 3rem;max-width:76rem;margin:auto}
+
+    /* Barra superior */
+    .admin-bar{
+      display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;
+      padding:1rem 1.35rem;margin-bottom:1.6rem;
+      background:var(--card);border:1px solid var(--line);border-radius:14px
+    }
+    .admin-brand{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+    .pill-admin{
+      font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+      padding:.25rem .65rem;border-radius:99px;
+      background:rgba(212,170,82,.14);border:1px solid rgba(212,170,82,.38);color:var(--gold-hi)
+    }
+    .admin-actions{display:flex;gap:.6rem;align-items:center}
+
+    /* Login centrado */
+    .login-wrap{min-height:calc(100vh - 9rem);display:grid;place-items:center;padding:1rem 0}
+    .login-card{
+      width:min(26rem,100%);padding:2rem;border-radius:16px;
+      background:var(--card);border:1px solid rgba(212,170,82,.35);
+      box-shadow:0 24px 55px rgba(0,0,0,.55)
+    }
+    .login-head{text-align:center;margin-bottom:1.4rem}
+    .login-head .logo{display:inline-block;margin-bottom:.35rem}
+    .login-head h2{font-size:1.35rem;margin-bottom:.25rem}
+    .login-head p{color:var(--mute);font-size:.9rem}
+    .field-lbl{display:block;font-size:.82rem;color:var(--mute);margin-bottom:.3rem;font-weight:600}
+
+    /* Dashboard */
+    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5rem,1fr));gap:1rem;margin-bottom:1.4rem}
+    .stat-card{
+      background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.05rem 1.15rem;
+      display:flex;flex-direction:column;gap:.25rem
+    }
+    .stat-card span{font-size:.82rem;color:var(--mute);font-weight:600}
+    .stat-card b{font-family:Fraunces,serif;font-size:1.75rem;color:var(--gold-hi)}
+
+    .tabs{display:flex;gap:.55rem;margin:0 0 1.3rem;flex-wrap:wrap}
+    .tabs .btn{background:var(--card);color:var(--text);border:1px solid var(--line);box-shadow:none;padding:.6rem 1.1rem;font-size:.9rem}
+    .tabs .btn:hover{border-color:var(--gold);color:var(--gold-hi)}
+    .tabs .on{background:linear-gradient(135deg,var(--gold-hi),var(--gold));color:#120d0a;border-color:var(--gold)}
+
+    .admin-card{padding:1.5rem;margin-bottom:1.3rem}
+    .admin-card:hover{transform:none}
+    .hint{
+      font-size:.85rem;color:var(--mute);margin-bottom:1rem;padding:.65rem .85rem;
+      background:rgba(212,170,82,.07);border:1px solid rgba(212,170,82,.22);border-radius:8px
+    }
+    .hint code{color:var(--gold-hi)}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+    .preview-row{display:flex;align-items:center;gap:1rem;margin-bottom:.9rem}
+    .preview-img{
+      width:84px;height:62px;object-fit:cover;border-radius:8px;border:1px solid var(--line);
+      background:var(--bg);display:grid;place-items:center;color:var(--mute);font-size:1.4rem;flex-shrink:0
+    }
+    .checks{display:flex;gap:1.4rem;margin:.3rem 0 1rem;flex-wrap:wrap}
+    .checks label{display:flex;align-items:center;gap:.45rem;font-size:.92rem;cursor:pointer}
+    .checks input{width:auto;margin:0;accent-color:var(--gold)}
+
+    .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+    table{width:100%;border-collapse:collapse}
+    td,th{padding:.72rem .85rem;border-bottom:1px solid var(--line);text-align:left;font-size:.9rem;vertical-align:middle}
+    tr:last-child td{border-bottom:none}
+    th{color:var(--gold-hi);background:var(--card-2);font-weight:700;font-size:.82rem;text-transform:uppercase;letter-spacing:.05em}
+    .sm{padding:.38rem .75rem;font-size:.8rem}
+    .btn-danger{background:#5c2323;color:#ffe0e0;border:1px solid #8a3a3a;box-shadow:none}
+    .btn-danger:hover{background:#7b2e2e}
+    .thumb{width:52px;height:40px;object-fit:cover;border-radius:6px;background:var(--bg);border:1px solid var(--line)}
+    .st-pill{display:inline-block;padding:.18rem .55rem;border-radius:99px;font-size:.76rem;font-weight:700}
+    .st-on{background:rgba(111,191,115,.16);color:#8fe093}
+    .st-off{background:rgba(224,122,122,.16);color:#f09c9c}
+
+    @media(max-width:720px){.row{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<main>
+  <header class="admin-bar">
+    <div class="admin-brand">
+      <a href="/" class="logo">Coffee<span>Shop</span></a>
+      <span class="pill-admin">Panel Admin</span>
+    </div>
+    <div class="admin-actions">
+      <a href="/" class="btn btn-outline sm">← Ver tienda</a>
+      <button class="btn sm" id="out" hidden>Cerrar sesión</button>
+    </div>
+  </header>
+
+  <section class="login-wrap" id="loginWrap" style="padding:0;max-width:none">
+    <form id="login" class="login-card">
+      <div class="login-head">
+        <span class="logo">Coffee<span>Shop</span></span>
+        <h2>Acceso de administración</h2>
+        <p>Inicia sesión para gestionar menú, productos, blog y pedidos.</p>
+      </div>
+      <label class="field-lbl" for="loginEmail">Correo electrónico</label>
+      <input id="loginEmail" name="email" type="email" placeholder="admin@coffeeshop.com" required>
+      <label class="field-lbl" for="loginPass">Contraseña</label>
+      <input id="loginPass" name="password" type="password" placeholder="••••••••" required>
+      <button class="btn full">Entrar al panel</button>
+      <p id="loginMsg" role="alert" style="margin-top:.75rem;color:#f08a8a;text-align:center;font-size:.9rem"></p>
+    </form>
+  </section>
+
+  <div id="app" hidden>
+    <div class="stats" id="stats"></div>
+
+    <div class="tabs">
+      <button class="btn on" data-tab="p">☕ Productos y Menú</button>
+      <button class="btn" data-tab="b">📰 Blog</button>
+      <button class="btn" data-tab="m">✉️ Mensajes</button>
+      <button class="btn" data-tab="o">🧾 Pedidos</button>
+    </div>
+
+    <div id="tp">
+      <form id="pf" class="card admin-card">
+        <h3 id="pt" style="margin-bottom:.75rem">Nuevo producto</h3>
+        <p class="hint">
+          <strong>¿Cómo insertar imágenes?</strong> Puedes subir una foto desde tu equipo (se guarda automáticamente en <code>public/uploads/</code>) o indicar una ruta local de <code>public/images/</code> (por ejemplo: <code>/images/menu-espresso.jpg</code>).
+        </p>
+        <input type="hidden" name="id">
+        <div class="row">
+          <div>
+            <label class="field-lbl">Nombre</label>
+            <input name="name" placeholder="Ej. Espresso Doble" required>
+          </div>
+          <div>
+            <label class="field-lbl">Categoría</label>
+            <select name="category">
+              <option value="menu">Menú (bebida de barra)</option>
+              <option value="product">Producto (bolsa de café)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-lbl">Precio normal (MAD)</label>
+            <input name="price" type="number" step="0.01" min="0" placeholder="24.00" required>
+          </div>
+          <div>
+            <label class="field-lbl">Precio oferta (opcional)</label>
+            <input name="sale_price" type="number" step="0.01" min="0" placeholder="20.00">
+          </div>
+          <div>
+            <label class="field-lbl">Stock disponible</label>
+            <input name="stock" type="number" min="0" placeholder="30" required>
+          </div>
+          <div>
+            <label class="field-lbl">Ruta o URL de imagen</label>
+            <input name="image_url" placeholder="/images/menu-espresso.jpg">
+          </div>
+        </div>
+        <label class="field-lbl">Componentes / ingredientes (separados por ·)</label>
+        <input name="components" placeholder="Ej. 18g Arábica · Leche vaporizada · Cacao puro">
+        <label class="field-lbl">Descripción y notas de cata</label>
+        <textarea name="description" rows="2" placeholder="Describe aromas, cuerpo e intensidad…"></textarea>
+
+        <div class="preview-row">
+          <div class="preview-img" id="pPrev">☕</div>
+          <div style="flex:1">
+            <label class="field-lbl">O subir imagen nueva (JPG, PNG, WEBP · máx. 2 MB)</label>
+            <input type="file" name="image" accept="image/jpeg,image/png,image/webp" style="margin-bottom:0">
+          </div>
+        </div>
+
+        <div class="checks">
+          <label><input type="checkbox" name="active" checked> Visible en tienda</label>
+          <label><input type="checkbox" name="featured"> Marcar como Destacado</label>
+        </div>
+
+        <div style="display:flex;gap:.65rem;flex-wrap:wrap">
+          <button class="btn">Guardar producto</button>
+          <button type="button" class="btn btn-outline" id="cancel">Cancelar</button>
+        </div>
+        <p id="pm" role="status" style="margin-top:.65rem;color:var(--gold-hi)"></p>
+      </form>
+      <div class="table-wrap"><table id="pt2"></table></div>
+    </div>
+
+    <div id="tb" hidden>
+      <form id="bf" class="card admin-card">
+        <h3 id="bt" style="margin-bottom:.75rem">Nuevo artículo de blog</h3>
+        <p class="hint">
+          Sube una foto desde tu PC o usa una ruta dentro de <code>public/images/</code> (ej. <code>/images/blog-espresso.jpg</code>).
+        </p>
+        <input type="hidden" name="id">
+        <div class="row">
+          <div>
+            <label class="field-lbl">Título</label>
+            <input name="title" placeholder="Título del artículo" required>
+          </div>
+          <div>
+            <label class="field-lbl">Autor</label>
+            <input name="author" placeholder="Barista Karim">
+          </div>
+          <div>
+            <label class="field-lbl">Fecha de publicación</label>
+            <input name="published_at" type="date">
+          </div>
+          <div>
+            <label class="field-lbl">Ruta o URL de imagen</label>
+            <input name="image_url" placeholder="/images/blog-espresso.jpg">
+          </div>
+        </div>
+        <label class="field-lbl">Resumen corto (se ve en la tarjeta)</label>
+        <textarea name="excerpt" rows="2" placeholder="Resumen breve…" required></textarea>
+        <label class="field-lbl">Contenido completo (se muestra al pulsar Leer artículo)</label>
+        <textarea name="content" rows="4" placeholder="Escribe aquí el artículo completo…"></textarea>
+
+        <div class="preview-row">
+          <div class="preview-img" id="bPrev">📰</div>
+          <div style="flex:1">
+            <label class="field-lbl">O subir imagen de portada (JPG, PNG, WEBP · máx. 2 MB)</label>
+            <input type="file" name="image" accept="image/jpeg,image/png,image/webp" style="margin-bottom:0">
+          </div>
+        </div>
+
+        <div style="display:flex;gap:.65rem;flex-wrap:wrap">
+          <button class="btn">Guardar artículo</button>
+          <button type="button" class="btn btn-outline" id="bcancel">Cancelar</button>
+        </div>
+        <p id="bm" role="status" style="margin-top:.65rem;color:var(--gold-hi)"></p>
+      </form>
+      <div class="table-wrap"><table id="bt2"></table></div>
+    </div>
+
+    <div id="tm" hidden></div>
+    <div id="to" hidden></div>
+  </div>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let token = sessionStorage.getItem('tk'), prods = [], blogList = [];
+
+async function api(u, o = {}) {
+  o.headers = { ...(o.headers || {}), Authorization: 'Bearer ' + token };
+  const r = await fetch(u, o), d = await r.json();
+  if (r.status === 401) logout();
+  if (!r.ok) throw new Error(d.error || 'Error');
+  return d;
+}
+
+function setPrev(box, url, ico) {
+  box.innerHTML = url ? `<img src="${esc(url)}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:7px">` : ico;
+}
+
+function bindPreview(form, box, ico) {
+  form.image_url.addEventListener('input', () => setPrev(box, form.image_url.value.trim(), ico));
+  form.image.addEventListener('change', () => {
+    const f = form.image.files[0];
+    if (f) setPrev(box, URL.createObjectURL(f), ico);
+  });
+}
+bindPreview($('#pf'), $('#pPrev'), '☕');
+bindPreview($('#bf'), $('#bPrev'), '📰');
+
+function logout() {
+  sessionStorage.removeItem('tk');
+  token = null;
+  $('#app').hidden = true;
+  $('#out').hidden = true;
+  $('#loginWrap').hidden = false;
+}
+$('#out').onclick = logout;
+
+$('#login').onsubmit = async e => {
+  e.preventDefault();
+  $('#loginMsg').textContent = '';
+  try {
+    const r = await fetch('/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(Object.fromEntries(new FormData(e.target)))
+    });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error);
+    token = d.token;
+    sessionStorage.setItem('tk', token);
+    start();
+  } catch (x) { $('#loginMsg').textContent = x.message; }
+};
+
+document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => {
+  document.querySelectorAll('[data-tab]').forEach(x => x.classList.toggle('on', x === b));
+  ['p', 'b', 'm', 'o'].forEach(k => $('#t' + k).hidden = k !== b.dataset.tab);
+});
+
+async function start() {
+  if (!token) return;
+  $('#loginWrap').hidden = true;
+  $('#app').hidden = false;
+  $('#out').hidden = false;
+  try { await Promise.all([stats(), products(), blogs(), msgs(), orders()]); } catch {}
+}
+
+async function stats() {
+  const s = await api('/api/admin/stats');
+  $('#stats').innerHTML = [
+    ['Productos activos', s.products],
+    ['Stock bajo (≤5)', s.low || 0],
+    ['Pedidos totales', s.orders],
+    ['Ingresos', Number(s.revenue).toFixed(2) + ' MAD'],
+    ['Mensajes recibidos', s.contacts]
+  ].map(([a, b]) => `<div class="stat-card"><span>${a}</span><b>${b}</b></div>`).join('');
+}
+
+async function products() {
+  prods = await api('/api/admin/products');
+  $('#pt2').innerHTML = '<tr><th>Imagen</th><th>Nombre y componentes</th><th>Cat.</th><th>Precio</th><th>Stock</th><th>Estado</th><th>Acciones</th></tr>' +
+    prods.map(p => `<tr>
+      <td>${p.image_url ? `<img class="thumb" src="${esc(p.image_url)}" alt="">` : '☕'}</td>
+      <td><strong>${esc(p.name)}</strong>${p.components ? `<br><small style="color:var(--mute)">${esc(p.components)}</small>` : ''}</td>
+      <td>${p.category === 'menu' ? 'Menú' : 'Bolsa'}</td>
+      <td>${p.price}${p.sale_price ? ' → <b style="color:var(--gold-hi)">' + p.sale_price + '</b>' : ''}</td>
+      <td>${p.stock}</td>
+      <td><span class="st-pill ${p.active ? 'st-on' : 'st-off'}">${p.active ? 'Activo' : 'Oculto'}</span>${p.featured ? ' ★' : ''}</td>
+      <td style="white-space:nowrap"><button class="btn sm" data-e="${p.id}">Editar</button> <button class="btn sm btn-danger" data-d="${p.id}">Eliminar</button></td>
+    </tr>`).join('');
+}
+
+async function blogs() {
+  blogList = await api('/api/blogs');
+  $('#bt2').innerHTML = '<tr><th>Imagen</th><th>Título</th><th>Autor</th><th>Fecha</th><th>Acciones</th></tr>' +
+    blogList.map(b => `<tr>
+      <td>${b.image_url ? `<img class="thumb" src="${esc(b.image_url)}" alt="">` : '📰'}</td>
+      <td><strong>${esc(b.title)}</strong><br><small style="color:var(--mute)">${esc(b.excerpt)}</small></td>
+      <td>${esc(b.author)}</td>
+      <td style="white-space:nowrap">${esc(String(b.published_at).slice(0, 10))}</td>
+      <td style="white-space:nowrap"><button class="btn sm" data-eb="${b.id}">Editar</button> <button class="btn sm btn-danger" data-db="${b.id}">Eliminar</button></td>
+    </tr>`).join('');
+}
+
+async function msgs() {
+  const m = await api('/api/contacts');
+  $('#tm').innerHTML = '<div class="table-wrap"><table><tr><th>Fecha</th><th>Nombre</th><th>Correo</th><th>Teléfono</th><th>Acciones</th></tr>' +
+    (m.map(x => `<tr><td>${esc(String(x.created_at).slice(0, 10))}</td><td>${esc(x.name)}</td><td>${esc(x.email)}</td><td>${esc(x.phone || '—')}</td><td><button class="btn sm btn-danger" data-dm="${x.id}">Borrar</button></td></tr>`).join('') || '<tr><td colspan="5">Sin mensajes.</td></tr>') + '</table></div>';
+}
+
+async function orders() {
+  const o = await api('/api/orders');
+  $('#to').innerHTML = '<div class="table-wrap"><table><tr><th>#</th><th>Cliente</th><th>Artículos</th><th>Total</th><th>Estado</th></tr>' +
+    (o.map(x => `<tr><td>#${x.id}</td><td><strong>${esc(x.customer_name)}</strong><br><small style="color:var(--mute)">${esc(x.email)}</small></td><td>${esc(x.items)}</td><td><b style="color:var(--gold-hi)">${Number(x.total).toFixed(2)} MAD</b></td><td><select data-os="${x.id}" style="margin:0;min-width:8rem">${['pending', 'done', 'cancelled'].map(s => `<option ${s === x.status ? 'selected' : ''}>${s}</option>`).join('')}</select></td></tr>`).join('') || '<tr><td colspan="5">Sin pedidos.</td></tr>') + '</table></div>';
+}
+
+document.addEventListener('click', async e => {
+  const d = e.target.dataset;
+  try {
+    if (d.e) {
+      const p = prods.find(x => x.id == d.e), f = $('#pf');
+      for (const k of ['id', 'name', 'category', 'price', 'sale_price', 'stock', 'image_url', 'components', 'description']) f[k].value = p[k] ?? '';
+      f.active.checked = !!p.active;
+      f.featured.checked = !!p.featured;
+      setPrev($('#pPrev'), p.image_url, '☕');
+      $('#pt').textContent = 'Editar producto';
+      scrollTo(0, 0);
+    }
+    if (d.d && confirm('¿Eliminar este producto?')) { await api('/api/products/' + d.d, { method: 'DELETE' }); await products(); stats(); }
+    if (d.eb) {
+      const b = blogList.find(x => x.id == d.eb), f = $('#bf');
+      for (const k of ['id', 'title', 'author', 'image_url', 'excerpt', 'content']) f[k].value = b[k] ?? '';
+      f.published_at.value = String(b.published_at || '').slice(0, 10);
+      setPrev($('#bPrev'), b.image_url, '📰');
+      $('#bt').textContent = 'Editar artículo';
+      scrollTo(0, 0);
+    }
+    if (d.db && confirm('¿Eliminar este artículo?')) { await api('/api/blogs/' + d.db, { method: 'DELETE' }); blogs(); }
+    if (d.dm && confirm('¿Borrar mensaje?')) { await api('/api/contacts/' + d.dm, { method: 'DELETE' }); msgs(); stats(); }
+  } catch (x) { alert(x.message); }
+});
+
+document.addEventListener('change', async e => {
+  const id = e.target.dataset.os;
+  if (id) {
+    try { await api('/api/orders/' + id, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ status: e.target.value }) }); stats(); }
+    catch (x) { alert(x.message); }
+  }
+});
+
+const reset = () => { $('#pf').reset(); $('#pf').id.value = ''; $('#pt').textContent = 'Nuevo producto'; setPrev($('#pPrev'), '', '☕'); };
+$('#cancel').onclick = reset;
+$('#pf').onsubmit = async e => {
+  e.preventDefault();
+  const f = e.target, fd = new FormData(f), id = f.id.value;
+  fd.set('active', f.active.checked ? '1' : '0');
+  fd.set('featured', f.featured.checked ? '1' : '0');
+  if (!f.image.files.length) fd.delete('image');
+  try {
+    await api(id ? '/api/products/' + id : '/api/products', { method: id ? 'PUT' : 'POST', body: fd });
+    $('#pm').textContent = 'Guardado. Ya se ve en la tienda.';
+    reset();
+    await products();
+    stats();
+  } catch (x) { $('#pm').textContent = x.message; }
+};
+
+const breset = () => { $('#bf').reset(); $('#bf').id.value = ''; $('#bt').textContent = 'Nuevo artículo de blog'; setPrev($('#bPrev'), '', '📰'); };
+$('#bcancel').onclick = breset;
+$('#bf').onsubmit = async e => {
+  e.preventDefault();
+  const f = e.target, fd = new FormData(f), id = f.id.value;
+  if (!f.image.files.length) fd.delete('image');
+  try {
+    await api(id ? '/api/blogs/' + id : '/api/blogs', { method: id ? 'PUT' : 'POST', body: fd });
+    $('#bm').textContent = 'Artículo guardado.';
+    breset();
+    blogs();
+  } catch (x) { $('#bm').textContent = x.message; }
+};
+
+start();
+</script>
+</body>
+</html>

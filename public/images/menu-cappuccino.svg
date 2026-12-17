@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#3b2617"/>
+      <stop offset="65%" stop-color="#1b130e"/>
+      <stop offset="100%" stop-color="#100b08"/>
+    </radialGradient>
+    <radialGradient id="foam" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f7ebd8"/>
+      <stop offset="70%" stop-color="#e4cfb0"/>
+      <stop offset="100%" stop-color="#b98a4a"/>
+    </radialGradient>
+    <linearGradient id="cup" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2e241d"/>
+      <stop offset="100%" stop-color="#140f0c"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e7c778"/>
+      <stop offset="100%" stop-color="#9e7830"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <ellipse cx="400" cy="465" rx="220" ry="38" fill="#090604" opacity=".7"/>
+  <ellipse cx="400" cy="340" rx="210" ry="52" fill="url(#cup)" stroke="#4c3828" stroke-width="3"/>
+  <ellipse cx="400" cy="336" rx="195" ry="44" fill="#18120e" stroke="url(#gold)" stroke-width="1.5" opacity=".7"/>
+  <circle cx="400" cy="295" r="145" fill="url(#cup)" stroke="#4e392a" stroke-width="3"/>
+  <ellipse cx="400" cy="295" rx="126" ry="126" fill="#2c190e"/>
+  <circle cx="400" cy="295" r="118" fill="url(#foam)"/>
+  <!-- Latte art rosetta -->
+  <g fill="#6d4323" opacity=".88">
+    <path d="M400 218 C370 238 355 256 400 264 C445 256 430 238 400 218Z"/>
+    <path d="M400 250 C355 266 340 288 400 296 C460 288 445 266 400 250Z"/>
+    <path d="M400 282 C360 296 350 318 400 326 C450 318 440 296 400 282Z"/>
+    <path d="M400 316 C375 326 372 344 400 364 C428 344 425 326 400 316Z"/>
+    <rect x="397" y="214" width="6" height="154" rx="3" fill="#f6ead7"/>
+  </g>
+  <!-- Cup handle -->
+  <path d="M542 260 C585 260 590 330 538 338" fill="none" stroke="#3c2b1f" stroke-width="18" stroke-linecap="round"/>
+  <path d="M542 260 C582 260 587 328 538 336" fill="none" stroke="url(#gold)" stroke-width="2" opacity=".45"/>
+  <!-- Steam -->
+  <path d="M350 155 C340 120 370 100 356 68" fill="none" stroke="#e7c778" stroke-width="3" stroke-linecap="round" opacity=".28"/>
+  <path d="M410 145 C400 110 432 90 416 54" fill="none" stroke="#e7c778" stroke-width="3" stroke-linecap="round" opacity=".35"/>
+  <path d="M462 160 C454 126 480 106 468 74" fill="none" stroke="#e7c778" stroke-width="3" stroke-linecap="round" opacity=".22"/>
+  <text x="400" y="538" text-anchor="middle" fill="#c9a24b" font-family="Georgia,serif" font-size="20" letter-spacing="5" opacity=".85">CAPPUCCINO ARTESANAL</text>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#3c2718"/>
+      <stop offset="70%" stop-color="#19110c"/>
+      <stop offset="100%" stop-color="#0f0a07"/>
+    </radialGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7ebd6"/>
+      <stop offset="28%" stop-color="#e8d0ad"/>
+      <stop offset="52%" stop-color="#7c4b27"/>
+      <stop offset="82%" stop-color="#d7b68a"/>
+      <stop offset="100%" stop-color="#c39a68"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#edd088"/>
+      <stop offset="100%" stop-color="#a57c2e"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <ellipse cx="400" cy="488" rx="150" ry="26" fill="#080503" opacity=".75"/>
+  <!-- Tall latte glass -->
+  <path d="M312 145 L488 145 L462 470 C460 482 446 488 400 488 C354 488 340 482 338 470 Z" fill="url(#glass)" stroke="#e7c778" stroke-width="2.5" stroke-opacity=".5"/>
+  <path d="M312 145 L488 145 L480 198 C450 210 350 210 320 198 Z" fill="#fbf3e4"/>
+  <!-- Glass vertical highlight -->
+  <path d="M332 162 L352 462" stroke="#ffffff" stroke-width="8" stroke-linecap="round" opacity=".18"/>
+  <!-- Vanilla bean pods -->
+  <g transform="translate(520 420) rotate(-18)">
+    <path d="M0 12 Q45 -8 108 6" fill="none" stroke="#2a160c" stroke-width="11" stroke-linecap="round"/>
+    <path d="M8 22 Q55 6 116 20" fill="none" stroke="#3c2012" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="0" cy="12" r="5" fill="#c9a24b"/>
+  </g>
+  <!-- Vanilla blossom accent -->
+  <g transform="translate(260 432)" fill="#f4e6cc" stroke="#c9a24b" stroke-width="1.5">
+    <ellipse cx="0" cy="-16" rx="8" ry="16"/>
+    <ellipse cx="15" cy="-5" rx="8" ry="16" transform="rotate(72)"/>
+    <ellipse cx="9" cy="13" rx="8" ry="16" transform="rotate(144)"/>
+    <ellipse cx="-9" cy="13" rx="8" ry="16" transform="rotate(216)"/>
+    <ellipse cx="-15" cy="-5" rx="8" ry="16" transform="rotate(288)"/>
+    <circle cx="0" cy="0" r="6" fill="url(#gold)"/>
+  </g>
+  <text x="400" y="546" text-anchor="middle" fill="#c9a24b" font-family="Georgia,serif" font-size="20" letter-spacing="5" opacity=".85">LATTE VAINILLA MADAGASCAR</text>
+</svg>
