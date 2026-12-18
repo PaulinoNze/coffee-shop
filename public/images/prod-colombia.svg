@@ -21,10 +21,10 @@
   <circle cx="400" cy="175" r="9" fill="#120d0a" stroke="url(#gold)" stroke-width="2"/>
   <rect x="295" y="210" width="210" height="225" rx="8" fill="#1b130e" stroke="url(#gold)" stroke-width="2"/>
   <rect x="305" y="220" width="190" height="205" rx="5" fill="none" stroke="#c9a24b" stroke-width="1" opacity=".45"/>
-  <text x="400" y="258" text-anchor="middle" fill="#c9a24b" font-family="sans-serif" font-size="13" letter-spacing="4">COSECHA ANDINA</text>
+  <text x="400" y="258" text-anchor="middle" fill="#c9a24b" font-family="sans-serif" font-size="13" letter-spacing="4">ANDEAN HARVEST</text>
   <text x="400" y="302" text-anchor="middle" fill="#f5ead6" font-family="Georgia,serif" font-size="26" font-weight="bold">COLOMBIA</text>
   <text x="400" y="330" text-anchor="middle" fill="#c9a24b" font-family="Georgia,serif" font-size="18">Huila Supremo</text>
   <line x1="335" y1="350" x2="465" y2="350" stroke="#c9a24b" stroke-width="1.5" opacity=".5"/>
-  <text x="400" y="378" text-anchor="middle" fill="#b3a58f" font-family="sans-serif" font-size="13">Caramelo · Nuez · Panela</text>
-  <text x="400" y="408" text-anchor="middle" fill="#e7c778" font-family="sans-serif" font-size="15" font-weight="bold">250g · TUESTE MEDIO</text>
+  <text x="400" y="378" text-anchor="middle" fill="#b3a58f" font-family="sans-serif" font-size="13">Caramel · Walnut · Panela</text>
+  <text x="400" y="408" text-anchor="middle" fill="#e7c778" font-family="sans-serif" font-size="15" font-weight="bold">250g · MEDIUM ROAST</text>
 </svg>

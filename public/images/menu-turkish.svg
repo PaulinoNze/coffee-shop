@@ -36,5 +36,5 @@
   <!-- Steam -->
   <path d="M500 265 C488 228 520 202 505 164" fill="none" stroke="#e7c778" stroke-width="3" stroke-linecap="round" opacity=".32"/>
   <path d="M542 260 C532 225 562 200 546 160" fill="none" stroke="#e7c778" stroke-width="3" stroke-linecap="round" opacity=".25"/>
-  <text x="400" y="542" text-anchor="middle" fill="#c9a24b" font-family="Georgia,serif" font-size="20" letter-spacing="5" opacity=".85">CAFÉ TURCO &amp; CARDAMOMO</text>
+  <text x="400" y="542" text-anchor="middle" fill="#c9a24b" font-family="Georgia,serif" font-size="20" letter-spacing="5" opacity=".85">TURKISH COFFEE &amp; CARDAMOM</text>
 </svg>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -16,7 +16,7 @@
     }
     main{padding:1.8rem 5% 3rem;max-width:76rem;margin:auto}
 
-    /* Barra superior */
+    /* Top bar */
     .admin-bar{
       display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;
       padding:1rem 1.35rem;margin-bottom:1.6rem;
@@ -30,7 +30,7 @@
     }
     .admin-actions{display:flex;gap:.6rem;align-items:center}
 
-    /* Login centrado */
+    /* Centered login */
     .login-wrap{min-height:calc(100vh - 9rem);display:grid;place-items:center;padding:1rem 0}
     .login-card{
       width:min(26rem,100%);padding:2rem;border-radius:16px;
@@ -95,11 +95,11 @@
   <header class="admin-bar">
     <div class="admin-brand">
       <a href="/" class="logo">Coffee<span>Shop</span></a>
-      <span class="pill-admin">Panel Admin</span>
+      <span class="pill-admin">Admin Panel</span>
     </div>
     <div class="admin-actions">
-      <a href="/" class="btn btn-outline sm">← Ver tienda</a>
-      <button class="btn sm" id="out" hidden>Cerrar sesión</button>
+      <a href="/" class="btn btn-outline sm">← Back to Store</a>
+      <button class="btn sm" id="out" hidden>Sign Out</button>
     </div>
   </header>
 
@@ -107,14 +107,14 @@
     <form id="login" class="login-card">
       <div class="login-head">
         <span class="logo">Coffee<span>Shop</span></span>
-        <h2>Acceso de administración</h2>
-        <p>Inicia sesión para gestionar menú, productos, blog y pedidos.</p>
+        <h2>Admin Sign In</h2>
+        <p>Sign in to manage menu items, products, blog posts, and orders.</p>
       </div>
-      <label class="field-lbl" for="loginEmail">Correo electrónico</label>
+      <label class="field-lbl" for="loginEmail">Email Address</label>
       <input id="loginEmail" name="email" type="email" placeholder="admin@coffeeshop.com" required>
-      <label class="field-lbl" for="loginPass">Contraseña</label>
+      <label class="field-lbl" for="loginPass">Password</label>
       <input id="loginPass" name="password" type="password" placeholder="••••••••" required>
-      <button class="btn full">Entrar al panel</button>
+      <button class="btn full">Sign In</button>
       <p id="loginMsg" role="alert" style="margin-top:.75rem;color:#f08a8a;text-align:center;font-size:.9rem"></p>
     </form>
   </section>
@@ -123,69 +123,69 @@
     <div class="stats" id="stats"></div>
 
     <div class="tabs">
-      <button class="btn on" data-tab="p">☕ Productos y Menú</button>
+      <button class="btn on" data-tab="p">☕ Products &amp; Menu</button>
       <button class="btn" data-tab="b">📰 Blog</button>
-      <button class="btn" data-tab="m">✉️ Mensajes</button>
-      <button class="btn" data-tab="o">🧾 Pedidos</button>
+      <button class="btn" data-tab="m">✉️ Messages</button>
+      <button class="btn" data-tab="o">🧾 Orders</button>
     </div>
 
     <div id="tp">
       <form id="pf" class="card admin-card">
-        <h3 id="pt" style="margin-bottom:.75rem">Nuevo producto</h3>
+        <h3 id="pt" style="margin-bottom:.75rem">New Product</h3>
         <p class="hint">
-          <strong>¿Cómo insertar imágenes?</strong> Puedes subir una foto desde tu equipo (se guarda automáticamente en <code>public/uploads/</code>) o indicar una ruta local de <code>public/images/</code> (por ejemplo: <code>/images/menu-espresso.jpg</code>).
+          <strong>How to add images:</strong> Upload a photo from your computer (saved automatically in <code>public/uploads/</code>) or enter a local path from <code>public/images/</code> (for example: <code>/images/menu-espresso.jpg</code>).
         </p>
         <input type="hidden" name="id">
         <div class="row">
           <div>
-            <label class="field-lbl">Nombre</label>
-            <input name="name" placeholder="Ej. Espresso Doble" required>
+            <label class="field-lbl">Name</label>
+            <input name="name" placeholder="e.g. Double Espresso" required>
           </div>
           <div>
-            <label class="field-lbl">Categoría</label>
+            <label class="field-lbl">Category</label>
             <select name="category">
-              <option value="menu">Menú (bebida de barra)</option>
-              <option value="product">Producto (bolsa de café)</option>
+              <option value="menu">Menu (Barista drink)</option>
+              <option value="product">Product (Coffee bag)</option>
             </select>
           </div>
           <div>
-            <label class="field-lbl">Precio normal (MAD)</label>
+            <label class="field-lbl">Regular Price (MAD)</label>
             <input name="price" type="number" step="0.01" min="0" placeholder="24.00" required>
           </div>
           <div>
-            <label class="field-lbl">Precio oferta (opcional)</label>
+            <label class="field-lbl">Sale Price (optional)</label>
             <input name="sale_price" type="number" step="0.01" min="0" placeholder="20.00">
           </div>
           <div>
-            <label class="field-lbl">Stock disponible</label>
+            <label class="field-lbl">Available Stock</label>
             <input name="stock" type="number" min="0" placeholder="30" required>
           </div>
           <div>
-            <label class="field-lbl">Ruta o URL de imagen</label>
+            <label class="field-lbl">Image Path or URL</label>
             <input name="image_url" placeholder="/images/menu-espresso.jpg">
           </div>
         </div>
-        <label class="field-lbl">Componentes / ingredientes (separados por ·)</label>
-        <input name="components" placeholder="Ej. 18g Arábica · Leche vaporizada · Cacao puro">
-        <label class="field-lbl">Descripción y notas de cata</label>
-        <textarea name="description" rows="2" placeholder="Describe aromas, cuerpo e intensidad…"></textarea>
+        <label class="field-lbl">Components / Ingredients (separated by ·)</label>
+        <input name="components" placeholder="e.g. 18g Arabica · Steamed milk · Pure cocoa">
+        <label class="field-lbl">Description &amp; Tasting Notes</label>
+        <textarea name="description" rows="2" placeholder="Describe aromas, body, and intensity…"></textarea>
 
         <div class="preview-row">
           <div class="preview-img" id="pPrev">☕</div>
           <div style="flex:1">
-            <label class="field-lbl">O subir imagen nueva (JPG, PNG, WEBP · máx. 2 MB)</label>
+            <label class="field-lbl">Or upload a new image (JPG, PNG, WEBP · max 2 MB)</label>
             <input type="file" name="image" accept="image/jpeg,image/png,image/webp" style="margin-bottom:0">
           </div>
         </div>
 
         <div class="checks">
-          <label><input type="checkbox" name="active" checked> Visible en tienda</label>
-          <label><input type="checkbox" name="featured"> Marcar como Destacado</label>
+          <label><input type="checkbox" name="active" checked> Visible in store</label>
+          <label><input type="checkbox" name="featured"> Mark as Featured</label>
         </div>
 
         <div style="display:flex;gap:.65rem;flex-wrap:wrap">
-          <button class="btn">Guardar producto</button>
-          <button type="button" class="btn btn-outline" id="cancel">Cancelar</button>
+          <button class="btn">Save Product</button>
+          <button type="button" class="btn btn-outline" id="cancel">Cancel</button>
         </div>
         <p id="pm" role="status" style="margin-top:.65rem;color:var(--gold-hi)"></p>
       </form>
@@ -194,45 +194,45 @@
 
     <div id="tb" hidden>
       <form id="bf" class="card admin-card">
-        <h3 id="bt" style="margin-bottom:.75rem">Nuevo artículo de blog</h3>
+        <h3 id="bt" style="margin-bottom:.75rem">New Blog Post</h3>
         <p class="hint">
-          Sube una foto desde tu PC o usa una ruta dentro de <code>public/images/</code> (ej. <code>/images/blog-espresso.jpg</code>).
+          Upload a photo from your PC or use a local path inside <code>public/images/</code> (e.g. <code>/images/blog-espresso.jpg</code>).
         </p>
         <input type="hidden" name="id">
         <div class="row">
           <div>
-            <label class="field-lbl">Título</label>
-            <input name="title" placeholder="Título del artículo" required>
+            <label class="field-lbl">Title</label>
+            <input name="title" placeholder="Article title" required>
           </div>
           <div>
-            <label class="field-lbl">Autor</label>
+            <label class="field-lbl">Author</label>
             <input name="author" placeholder="Barista Karim">
           </div>
           <div>
-            <label class="field-lbl">Fecha de publicación</label>
+            <label class="field-lbl">Publish Date</label>
             <input name="published_at" type="date">
           </div>
           <div>
-            <label class="field-lbl">Ruta o URL de imagen</label>
+            <label class="field-lbl">Image Path or URL</label>
             <input name="image_url" placeholder="/images/blog-espresso.jpg">
           </div>
         </div>
-        <label class="field-lbl">Resumen corto (se ve en la tarjeta)</label>
-        <textarea name="excerpt" rows="2" placeholder="Resumen breve…" required></textarea>
-        <label class="field-lbl">Contenido completo (se muestra al pulsar Leer artículo)</label>
-        <textarea name="content" rows="4" placeholder="Escribe aquí el artículo completo…"></textarea>
+        <label class="field-lbl">Short Excerpt (shown on card)</label>
+        <textarea name="excerpt" rows="2" placeholder="Brief summary…" required></textarea>
+        <label class="field-lbl">Full Content (shown when clicking Read Article)</label>
+        <textarea name="content" rows="4" placeholder="Write the full article here…"></textarea>
 
         <div class="preview-row">
           <div class="preview-img" id="bPrev">📰</div>
           <div style="flex:1">
-            <label class="field-lbl">O subir imagen de portada (JPG, PNG, WEBP · máx. 2 MB)</label>
+            <label class="field-lbl">Or upload a cover image (JPG, PNG, WEBP · max 2 MB)</label>
             <input type="file" name="image" accept="image/jpeg,image/png,image/webp" style="margin-bottom:0">
           </div>
         </div>
 
         <div style="display:flex;gap:.65rem;flex-wrap:wrap">
-          <button class="btn">Guardar artículo</button>
-          <button type="button" class="btn btn-outline" id="bcancel">Cancelar</button>
+          <button class="btn">Save Post</button>
+          <button type="button" class="btn btn-outline" id="bcancel">Cancel</button>
         </div>
         <p id="bm" role="status" style="margin-top:.65rem;color:var(--gold-hi)"></p>
       </form>
@@ -312,50 +312,50 @@ async function start() {
 async function stats() {
   const s = await api('/api/admin/stats');
   $('#stats').innerHTML = [
-    ['Productos activos', s.products],
-    ['Stock bajo (≤5)', s.low || 0],
-    ['Pedidos totales', s.orders],
-    ['Ingresos', Number(s.revenue).toFixed(2) + ' MAD'],
-    ['Mensajes recibidos', s.contacts]
+    ['Total Products', s.products],
+    ['Low Stock (≤5)', s.low || 0],
+    ['Total Orders', s.orders],
+    ['Revenue', Number(s.revenue).toFixed(2) + ' MAD'],
+    ['Messages Received', s.contacts]
   ].map(([a, b]) => `<div class="stat-card"><span>${a}</span><b>${b}</b></div>`).join('');
 }
 
 async function products() {
   prods = await api('/api/admin/products');
-  $('#pt2').innerHTML = '<tr><th>Imagen</th><th>Nombre y componentes</th><th>Cat.</th><th>Precio</th><th>Stock</th><th>Estado</th><th>Acciones</th></tr>' +
+  $('#pt2').innerHTML = '<tr><th>Image</th><th>Name &amp; Components</th><th>Cat.</th><th>Price</th><th>Stock</th><th>Status</th><th>Actions</th></tr>' +
     prods.map(p => `<tr>
       <td>${p.image_url ? `<img class="thumb" src="${esc(p.image_url)}" alt="">` : '☕'}</td>
       <td><strong>${esc(p.name)}</strong>${p.components ? `<br><small style="color:var(--mute)">${esc(p.components)}</small>` : ''}</td>
-      <td>${p.category === 'menu' ? 'Menú' : 'Bolsa'}</td>
+      <td>${p.category === 'menu' ? 'Menu' : 'Bag'}</td>
       <td>${p.price}${p.sale_price ? ' → <b style="color:var(--gold-hi)">' + p.sale_price + '</b>' : ''}</td>
       <td>${p.stock}</td>
-      <td><span class="st-pill ${p.active ? 'st-on' : 'st-off'}">${p.active ? 'Activo' : 'Oculto'}</span>${p.featured ? ' ★' : ''}</td>
-      <td style="white-space:nowrap"><button class="btn sm" data-e="${p.id}">Editar</button> <button class="btn sm btn-danger" data-d="${p.id}">Eliminar</button></td>
+      <td><span class="st-pill ${p.active ? 'st-on' : 'st-off'}">${p.active ? 'Active' : 'Hidden'}</span>${p.featured ? ' ★' : ''}</td>
+      <td style="white-space:nowrap"><button class="btn sm" data-e="${p.id}">Edit</button> <button class="btn sm btn-danger" data-d="${p.id}">Delete</button></td>
     </tr>`).join('');
 }
 
 async function blogs() {
   blogList = await api('/api/blogs');
-  $('#bt2').innerHTML = '<tr><th>Imagen</th><th>Título</th><th>Autor</th><th>Fecha</th><th>Acciones</th></tr>' +
+  $('#bt2').innerHTML = '<tr><th>Image</th><th>Title</th><th>Author</th><th>Date</th><th>Actions</th></tr>' +
     blogList.map(b => `<tr>
       <td>${b.image_url ? `<img class="thumb" src="${esc(b.image_url)}" alt="">` : '📰'}</td>
       <td><strong>${esc(b.title)}</strong><br><small style="color:var(--mute)">${esc(b.excerpt)}</small></td>
       <td>${esc(b.author)}</td>
       <td style="white-space:nowrap">${esc(String(b.published_at).slice(0, 10))}</td>
-      <td style="white-space:nowrap"><button class="btn sm" data-eb="${b.id}">Editar</button> <button class="btn sm btn-danger" data-db="${b.id}">Eliminar</button></td>
+      <td style="white-space:nowrap"><button class="btn sm" data-eb="${b.id}">Edit</button> <button class="btn sm btn-danger" data-db="${b.id}">Delete</button></td>
     </tr>`).join('');
 }
 
 async function msgs() {
   const m = await api('/api/contacts');
-  $('#tm').innerHTML = '<div class="table-wrap"><table><tr><th>Fecha</th><th>Nombre</th><th>Correo</th><th>Teléfono</th><th>Acciones</th></tr>' +
-    (m.map(x => `<tr><td>${esc(String(x.created_at).slice(0, 10))}</td><td>${esc(x.name)}</td><td>${esc(x.email)}</td><td>${esc(x.phone || '—')}</td><td><button class="btn sm btn-danger" data-dm="${x.id}">Borrar</button></td></tr>`).join('') || '<tr><td colspan="5">Sin mensajes.</td></tr>') + '</table></div>';
+  $('#tm').innerHTML = '<div class="table-wrap"><table><tr><th>Date</th><th>Name</th><th>Email</th><th>Phone</th><th>Actions</th></tr>' +
+    (m.map(x => `<tr><td>${esc(String(x.created_at).slice(0, 10))}</td><td>${esc(x.name)}</td><td>${esc(x.email)}</td><td>${esc(x.phone || '—')}</td><td><button class="btn sm btn-danger" data-dm="${x.id}">Delete</button></td></tr>`).join('') || '<tr><td colspan="5">No messages yet.</td></tr>') + '</table></div>';
 }
 
 async function orders() {
   const o = await api('/api/orders');
-  $('#to').innerHTML = '<div class="table-wrap"><table><tr><th>#</th><th>Cliente</th><th>Artículos</th><th>Total</th><th>Estado</th></tr>' +
-    (o.map(x => `<tr><td>#${x.id}</td><td><strong>${esc(x.customer_name)}</strong><br><small style="color:var(--mute)">${esc(x.email)}</small></td><td>${esc(x.items)}</td><td><b style="color:var(--gold-hi)">${Number(x.total).toFixed(2)} MAD</b></td><td><select data-os="${x.id}" style="margin:0;min-width:8rem">${['pending', 'done', 'cancelled'].map(s => `<option ${s === x.status ? 'selected' : ''}>${s}</option>`).join('')}</select></td></tr>`).join('') || '<tr><td colspan="5">Sin pedidos.</td></tr>') + '</table></div>';
+  $('#to').innerHTML = '<div class="table-wrap"><table><tr><th>#</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th></tr>' +
+    (o.map(x => `<tr><td>#${x.id}</td><td><strong>${esc(x.customer_name)}</strong><br><small style="color:var(--mute)">${esc(x.email)}</small></td><td>${esc(x.items)}</td><td><b style="color:var(--gold-hi)">${Number(x.total).toFixed(2)} MAD</b></td><td><select data-os="${x.id}" style="margin:0;min-width:8rem">${['pending', 'done', 'cancelled'].map(s => `<option ${s === x.status ? 'selected' : ''}>${s}</option>`).join('')}</select></td></tr>`).join('') || '<tr><td colspan="5">No orders yet.</td></tr>') + '</table></div>';
 }
 
 document.addEventListener('click', async e => {
@@ -367,20 +367,20 @@ document.addEventListener('click', async e => {
       f.active.checked = !!p.active;
       f.featured.checked = !!p.featured;
       setPrev($('#pPrev'), p.image_url, '☕');
-      $('#pt').textContent = 'Editar producto';
+      $('#pt').textContent = 'Edit Product';
       scrollTo(0, 0);
     }
-    if (d.d && confirm('¿Eliminar este producto?')) { await api('/api/products/' + d.d, { method: 'DELETE' }); await products(); stats(); }
+    if (d.d && confirm('Delete this product?')) { await api('/api/products/' + d.d, { method: 'DELETE' }); await products(); stats(); }
     if (d.eb) {
       const b = blogList.find(x => x.id == d.eb), f = $('#bf');
       for (const k of ['id', 'title', 'author', 'image_url', 'excerpt', 'content']) f[k].value = b[k] ?? '';
       f.published_at.value = String(b.published_at || '').slice(0, 10);
       setPrev($('#bPrev'), b.image_url, '📰');
-      $('#bt').textContent = 'Editar artículo';
+      $('#bt').textContent = 'Edit Blog Post';
       scrollTo(0, 0);
     }
-    if (d.db && confirm('¿Eliminar este artículo?')) { await api('/api/blogs/' + d.db, { method: 'DELETE' }); blogs(); }
-    if (d.dm && confirm('¿Borrar mensaje?')) { await api('/api/contacts/' + d.dm, { method: 'DELETE' }); msgs(); stats(); }
+    if (d.db && confirm('Delete this blog post?')) { await api('/api/blogs/' + d.db, { method: 'DELETE' }); blogs(); }
+    if (d.dm && confirm('Delete this message?')) { await api('/api/contacts/' + d.dm, { method: 'DELETE' }); msgs(); stats(); }
   } catch (x) { alert(x.message); }
 });
 
@@ -392,7 +392,7 @@ document.addEventListener('change', async e => {
   }
 });
 
-const reset = () => { $('#pf').reset(); $('#pf').id.value = ''; $('#pt').textContent = 'Nuevo producto'; setPrev($('#pPrev'), '', '☕'); };
+const reset = () => { $('#pf').reset(); $('#pf').id.value = ''; $('#pt').textContent = 'New Product'; setPrev($('#pPrev'), '', '☕'); };
 $('#cancel').onclick = reset;
 $('#pf').onsubmit = async e => {
   e.preventDefault();
@@ -402,14 +402,14 @@ $('#pf').onsubmit = async e => {
   if (!f.image.files.length) fd.delete('image');
   try {
     await api(id ? '/api/products/' + id : '/api/products', { method: id ? 'PUT' : 'POST', body: fd });
-    $('#pm').textContent = 'Guardado. Ya se ve en la tienda.';
+    $('#pm').textContent = 'Saved. Now visible in the store.';
     reset();
     await products();
     stats();
   } catch (x) { $('#pm').textContent = x.message; }
 };
 
-const breset = () => { $('#bf').reset(); $('#bf').id.value = ''; $('#bt').textContent = 'Nuevo artículo de blog'; setPrev($('#bPrev'), '', '📰'); };
+const breset = () => { $('#bf').reset(); $('#bf').id.value = ''; $('#bt').textContent = 'New Blog Post'; setPrev($('#bPrev'), '', '📰'); };
 $('#bcancel').onclick = breset;
 $('#bf').onsubmit = async e => {
   e.preventDefault();
@@ -417,7 +417,7 @@ $('#bf').onsubmit = async e => {
   if (!f.image.files.length) fd.delete('image');
   try {
     await api(id ? '/api/blogs/' + id : '/api/blogs', { method: id ? 'PUT' : 'POST', body: fd });
-    $('#bm').textContent = 'Artículo guardado.';
+    $('#bm').textContent = 'Blog post saved.';
     breset();
     blogs();
   } catch (x) { $('#bm').textContent = x.message; }

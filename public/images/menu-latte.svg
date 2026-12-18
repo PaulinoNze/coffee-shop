@@ -39,5 +39,5 @@
     <ellipse cx="-15" cy="-5" rx="8" ry="16" transform="rotate(288)"/>
     <circle cx="0" cy="0" r="6" fill="url(#gold)"/>
   </g>
-  <text x="400" y="546" text-anchor="middle" fill="#c9a24b" font-family="Georgia,serif" font-size="20" letter-spacing="5" opacity=".85">LATTE VAINILLA MADAGASCAR</text>
+  <text x="400" y="546" text-anchor="middle" fill="#c9a24b" font-family="Georgia,serif" font-size="20" letter-spacing="5" opacity=".85">MADAGASCAR VANILLA LATTE</text>
 </svg>

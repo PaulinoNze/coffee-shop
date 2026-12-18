@@ -45,16 +45,16 @@ const priceHtml = p => `<span class="price">${money(unit(p))}${p.sale_price ? `<
 
 function badgesHtml(p) {
   const out = [];
-  if (p.featured) out.push('<span class="badge badge-feat">★ Destacado</span>');
-  if (p.stock < 1) out.push('<span class="badge badge-out">Agotado</span>');
+  if (p.featured) out.push('<span class="badge badge-feat">★ Featured</span>');
+  if (p.stock < 1) out.push('<span class="badge badge-out">Sold Out</span>');
   else if (discountPct(p) > 0) out.push(`<span class="badge badge-sale">-${discountPct(p)}%</span>`);
   return out.join('');
 }
 
 function stockPill(p) {
-  if (p.stock < 1) return '<span class="stock-pill out">Sin stock</span>';
-  if (p.stock <= 5) return `<span class="stock-pill low">Últimas ${p.stock} uds.</span>`;
-  return `<span class="stock-pill">${p.stock} disponibles</span>`;
+  if (p.stock < 1) return '<span class="stock-pill out">Out of stock</span>';
+  if (p.stock <= 5) return `<span class="stock-pill low">Only ${p.stock} left</span>`;
+  return `<span class="stock-pill">${p.stock} in stock</span>`;
 }
 
 const card = p => `
@@ -62,7 +62,7 @@ const card = p => `
     ${renderMedia(p.image_url, p.name, badgesHtml(p))}
     <div class="card-body">
       <div class="meta-row">
-        <span class="cat-pill">${p.category === 'menu' ? 'Barra' : 'Bolsa'}</span>
+        <span class="cat-pill">${p.category === 'menu' ? 'Coffee Bar' : 'Bean Bag'}</span>
         ${stockPill(p)}
       </div>
       <div class="title-row">
@@ -74,9 +74,9 @@ const card = p => `
       <div class="card-foot">
         ${priceHtml(p)}
         <div class="actions">
-          <button class="add-btn" data-add="${p.id}" ${p.stock < 1 ? 'disabled' : ''}>${p.stock < 1 ? 'Agotado' : '+ Añadir'}</button>
-          <button data-fav="${p.id}" class="${favs.includes(p.id) ? 'on' : ''}" aria-label="Favorito" title="Favorito">♥</button>
-          <button data-view="${p.id}" aria-label="Ver detalles" title="Ver detalles">👁</button>
+          <button class="add-btn" data-add="${p.id}" ${p.stock < 1 ? 'disabled' : ''}>${p.stock < 1 ? 'Sold Out' : '+ Add'}</button>
+          <button data-fav="${p.id}" class="${favs.includes(p.id) ? 'on' : ''}" aria-label="Favorite" title="Favorite">♥</button>
+          <button data-view="${p.id}" aria-label="Quick view" title="Quick view">👁</button>
         </div>
       </div>
     </div>
@@ -93,10 +93,10 @@ function renderProducts() {
   let menuList = filtered.filter(p => p.category === 'menu');
   if (menuFilter === 'featured') menuList = menuList.filter(p => p.featured);
   if (menuFilter === 'sale') menuList = menuList.filter(p => p.sale_price !== null);
-  $('#menuGrid').innerHTML = menuList.map(card).join('') || '<p class="sec-sub">No hay cafés que coincidan con tu búsqueda.</p>';
+  $('#menuGrid').innerHTML = menuList.map(card).join('') || '<p class="sec-sub">No drinks match your search.</p>';
 
   const prodList = filtered.filter(p => p.category === 'product');
-  $('#productGrid').innerHTML = prodList.map(card).join('') || '<p class="sec-sub">No hay productos que coincidan con tu búsqueda.</p>';
+  $('#productGrid').innerHTML = prodList.map(card).join('') || '<p class="sec-sub">No products match your search.</p>';
 }
 
 function renderCart() {
@@ -112,12 +112,12 @@ function renderCart() {
           <strong>${esc(p.name)}</strong>
           <small>${money(unit(p))} × ${q}</small>
         </div>
-        <button data-dec="${id}" aria-label="Restar">−</button>
+        <button data-dec="${id}" aria-label="Decrease">−</button>
         <span>${q}</span>
-        <button data-inc="${id}" aria-label="Sumar">+</button>
-        <button data-del="${id}" aria-label="Quitar">✕</button>
+        <button data-inc="${id}" aria-label="Increase">+</button>
+        <button data-del="${id}" aria-label="Remove">✕</button>
       </div>`;
-  }).join('') || '<p class="sec-sub">Tu carrito está vacío. Añade un café para empezar.</p>';
+  }).join('') || '<p class="sec-sub">Your cart is empty. Add a coffee to get started.</p>';
   $('#cartTotal').textContent = money(total);
   $('#count').textContent = n;
   save();
@@ -130,8 +130,8 @@ const setQty = (id, d) => {
   const q = Math.min(prev + d, p.stock);
   q > 0 ? cart[id] = q : delete cart[id];
   renderCart();
-  if (d > 0 && q > prev) showToast(`${p.name} añadido al carrito`);
-  else if (d > 0 && q === prev) showToast(`Máximo stock disponible (${p.stock})`);
+  if (d > 0 && q > prev) showToast(`${p.name} added to cart`);
+  else if (d > 0 && q === prev) showToast(`Maximum stock available (${p.stock})`);
 };
 
 function openProductModal(p) {
@@ -139,11 +139,11 @@ function openProductModal(p) {
   dlg.innerHTML = `
     <div class="dlg-media">
       ${p.image_url ? `<img src="${esc(p.image_url)}" alt="${esc(p.name)}">` : '<div class="fallback-ico">☕</div>'}
-      <button type="button" class="dlg-close" data-close aria-label="Cerrar">✕</button>
+      <button type="button" class="dlg-close" data-close aria-label="Close">✕</button>
     </div>
     <div class="dlg-body">
       <div class="meta-row">
-        <span class="cat-pill">${p.category === 'menu' ? 'Bebida de barra' : 'Café en grano / bolsa'}</span>
+        <span class="cat-pill">${p.category === 'menu' ? 'Barista Drink' : 'Coffee Bean Bag'}</span>
         ${stockPill(p)}
       </div>
       <div class="title-row">
@@ -155,7 +155,7 @@ function openProductModal(p) {
       <div class="dlg-foot">
         ${priceHtml(p)}
         <button type="button" class="btn" data-add="${p.id}" ${p.stock < 1 ? 'disabled' : ''}>
-          ${p.stock < 1 ? 'Agotado' : '🛒 Añadir al carrito'}
+          ${p.stock < 1 ? 'Sold Out' : '🛒 Add to Cart'}
         </button>
       </div>
     </div>`;
@@ -167,18 +167,18 @@ function openBlogModal(b) {
   dlg.innerHTML = `
     <div class="dlg-media">
       ${b.image_url ? `<img src="${esc(b.image_url)}" alt="${esc(b.title)}">` : '<div class="fallback-ico">📰</div>'}
-      <button type="button" class="dlg-close" data-close aria-label="Cerrar">✕</button>
+      <button type="button" class="dlg-close" data-close aria-label="Close">✕</button>
     </div>
     <div class="dlg-body">
       <div class="blog-meta">
-        <span>Por ${esc(b.author)}</span>
+        <span>By ${esc(b.author)}</span>
         <span>${esc(String(b.published_at).slice(0, 10))}</span>
       </div>
       <h3>${esc(b.title)}</h3>
       <p class="dlg-text">${esc(b.content || b.excerpt)}</p>
       <div class="dlg-foot">
         <span></span>
-        <button type="button" class="btn" data-close>Cerrar artículo</button>
+        <button type="button" class="btn" data-close>Close Article</button>
       </div>
     </div>`;
   dlg.showModal();
@@ -204,7 +204,7 @@ document.addEventListener('click', e => {
     favs = favs.includes(id) ? favs.filter(x => x !== id) : [...favs, id];
     save();
     renderProducts();
-    showToast(favs.includes(id) ? 'Guardado en favoritos' : 'Quitado de favoritos');
+    showToast(favs.includes(id) ? 'Saved to favorites' : 'Removed from favorites');
   }
   if (d.view) {
     const p = all.find(x => x.id == d.view);
@@ -239,7 +239,7 @@ window.addEventListener('scroll', () => $('#topHeader').classList.toggle('scroll
 $('#checkout').onsubmit = async e => {
   e.preventDefault();
   const m = $('#orderMsg'), items = Object.entries(cart).map(([id, qty]) => ({ id: +id, qty }));
-  if (!items.length) { m.textContent = 'Añade productos primero.'; return; }
+  if (!items.length) { m.textContent = 'Add products first.'; return; }
   try {
     const r = await api('/api/orders', {
       method: 'POST',
@@ -248,8 +248,8 @@ $('#checkout').onsubmit = async e => {
     });
     cart = {};
     e.target.reset();
-    m.textContent = `Pedido #${r.id} recibido. Total: ${money(r.total)}`;
-    showToast(`Pedido #${r.id} confirmado`);
+    m.textContent = `Order #${r.id} received. Total: ${money(r.total)}`;
+    showToast(`Order #${r.id} confirmed`);
     await load();
   } catch (x) {
     m.textContent = x.message;
@@ -266,8 +266,8 @@ $('#contactForm').onsubmit = async e => {
       body: JSON.stringify(Object.fromEntries(new FormData(e.target)))
     });
     e.target.reset();
-    m.textContent = 'Mensaje enviado. Te responderemos pronto.';
-    showToast('Mensaje enviado');
+    m.textContent = 'Message sent. We will reply soon.';
+    showToast('Message sent');
   } catch (x) {
     m.textContent = x.message;
   }
@@ -304,11 +304,11 @@ async function load() {
         </div>
         <h3>${esc(x.title)}</h3>
         <p class="card-desc">${esc(x.excerpt)}</p>
-        <button type="button" class="btn" data-blog="${x.id}">Leer artículo →</button>
+        <button type="button" class="btn" data-blog="${x.id}">Read Article →</button>
       </div>
     </article>`).join('');
 }
 
 load().catch(e => {
-  document.body.insertAdjacentHTML('afterbegin', `<p style="padding:5rem 5% 0;color:#e88">No se pudo cargar el menú: ${esc(e.message)}</p>`);
+  document.body.insertAdjacentHTML('afterbegin', `<p style="padding:5rem 5% 0;color:#e88">Failed to load menu: ${esc(e.message)}</p>`);
 });

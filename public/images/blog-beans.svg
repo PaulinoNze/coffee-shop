@@ -50,8 +50,8 @@
       <path d="M0 -55 L0 55" fill="none" stroke="#140904" stroke-width="7" stroke-linecap="round"/>
     </g>
   </g>
-  <text x="230" y="455" text-anchor="middle" fill="#e7c778" font-family="Georgia,serif" font-size="22" letter-spacing="3">ARÁBICA</text>
-  <text x="230" y="482" text-anchor="middle" fill="#b3a58f" font-family="sans-serif" font-size="14">Floral · Cítrico · Suave</text>
+  <text x="230" y="455" text-anchor="middle" fill="#e7c778" font-family="Georgia,serif" font-size="22" letter-spacing="3">ARABICA</text>
+  <text x="230" y="482" text-anchor="middle" fill="#b3a58f" font-family="sans-serif" font-size="14">Floral · Citrus · Smooth</text>
   <text x="570" y="455" text-anchor="middle" fill="#e7c778" font-family="Georgia,serif" font-size="22" letter-spacing="3">ROBUSTA</text>
-  <text x="570" y="482" text-anchor="middle" fill="#b3a58f" font-family="sans-serif" font-size="14">Intenso · Cacao · Crema densa</text>
+  <text x="570" y="482" text-anchor="middle" fill="#b3a58f" font-family="sans-serif" font-size="14">Bold · Cocoa · Dense Crema</text>
 </svg>

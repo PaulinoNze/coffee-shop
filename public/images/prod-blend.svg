@@ -20,10 +20,10 @@
   <rect x="250" y="88" width="300" height="24" rx="4" fill="#1d140f" stroke="url(#gold)" stroke-width="2"/>
   <circle cx="400" cy="162" r="9" fill="#120d0a" stroke="url(#gold)" stroke-width="2"/>
   <rect x="275" y="198" width="250" height="240" rx="8" fill="#17110d" stroke="url(#gold)" stroke-width="2.5"/>
-  <text x="400" y="246" text-anchor="middle" fill="#c9a24b" font-family="sans-serif" font-size="13" letter-spacing="4">EDICIÓN RESERVA</text>
-  <text x="400" y="294" text-anchor="middle" fill="#f5ead6" font-family="Georgia,serif" font-size="27" font-weight="bold">BLEND CASA</text>
+  <text x="400" y="246" text-anchor="middle" fill="#c9a24b" font-family="sans-serif" font-size="13" letter-spacing="4">RESERVE EDITION</text>
+  <text x="400" y="294" text-anchor="middle" fill="#f5ead6" font-family="Georgia,serif" font-size="27" font-weight="bold">HOUSE BLEND</text>
   <text x="400" y="324" text-anchor="middle" fill="#c9a24b" font-family="Georgia,serif" font-size="18">Espresso Signature</text>
   <line x1="320" y1="346" x2="480" y2="346" stroke="#c9a24b" stroke-width="1.5" opacity=".5"/>
-  <text x="400" y="376" text-anchor="middle" fill="#b3a58f" font-family="sans-serif" font-size="13">Chocolate Negro · Avellana</text>
-  <text x="400" y="410" text-anchor="middle" fill="#e7c778" font-family="sans-serif" font-size="16" font-weight="bold">500g · CREMA INTENSA</text>
+  <text x="400" y="376" text-anchor="middle" fill="#b3a58f" font-family="sans-serif" font-size="13">Dark Chocolate · Hazelnut</text>
+  <text x="400" y="410" text-anchor="middle" fill="#e7c778" font-family="sans-serif" font-size="16" font-weight="bold">500g · RICH CREMA</text>
 </svg>
